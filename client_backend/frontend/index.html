@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Create Client + Project</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Create Client + Project + Components</h1>
+      <div class="api-config">
+        <label>API Base URL
+          <input id="api_base" type="text" placeholder="http://localhost:8000" />
+        </label>
+        <label>Idempotency-Key (optional)
+          <input id="idempotency_key" type="text" placeholder="uuid-optional" />
+        </label>
+        <button id="save_api_btn" type="button">Save</button>
+      </div>
+    </header>
+
+    <main>
+      <form id="client_form">
+        <section class="card">
+          <h2>Client</h2>
+          <div class="grid">
+            <label>Name
+              <input name="name" type="text" required maxlength="150" />
+            </label>
+            <label>Email
+              <input name="email" type="email" required />
+            </label>
+            <label>Phone
+              <input name="phone" type="text" maxlength="30" />
+            </label>
+            <label>Description
+              <input name="description" type="text" />
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Project</h2>
+          <div class="grid">
+            <label>Project Name
+              <input name="project_name" type="text" required maxlength="200" />
+            </label>
+            <label>Planning URL
+              <input name="planning_url" type="url" placeholder="https://..." />
+            </label>
+            <label>Status
+              <select name="status">
+                <option value="planned">planned</option>
+                <option value="active">active</option>
+                <option value="paused">paused</option>
+                <option value="completed">completed</option>
+              </select>
+            </label>
+            <label>Start At
+              <input name="start_at" type="date" />
+            </label>
+            <label>Completed At
+              <input name="completed_at" type="date" />
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2>Components</h2>
+            <button id="add_component_btn" type="button">+ Add Component</button>
+          </div>
+          <div id="components_container" class="components"></div>
+        </section>
+
+        <section class="actions">
+          <button id="preview_btn" type="button">Preview JSON</button>
+          <button id="submit_btn" type="submit">Create</button>
+        </section>
+      </form>
+
+      <aside class="preview card">
+        <div class="section-header">
+          <h2>Request Preview</h2>
+          <button id="copy_json_btn" type="button">Copy JSON</button>
+        </div>
+        <pre id="json_preview"></pre>
+        <div id="result" class="result"></div>
+      </aside>
+    </main>
+
+    <template id="component_template">
+      <div class="component card">
+        <div class="row end">
+          <button type="button" class="remove">Remove</button>
+        </div>
+        <div class="grid">
+          <label>Code (stable identifier)
+            <input name="code" type="text" placeholder="FRONTEND" required pattern="^[A-Za-z0-9_-]{2,32}$" />
+            <span class="hint">Use a durable code, e.g. FRONTEND, BACKEND</span>
+          </label>
+          <label>Repo URL
+            <input name="repo_url" type="url" placeholder="https://github.com/org/repo" />
+          </label>
+          <label>App URL
+            <input name="app_url" type="url" placeholder="https://app.example.com" />
+          </label>
+          <label>Hosting Provider
+            <input name="hosting_provider" type="text" placeholder="vercel / aws / azure" />
+          </label>
+          <label>Server URL
+            <input name="server_url" type="url" placeholder="https://service.vercel.app" />
+          </label>
+          <label>Developer IDs (comma-separated)
+            <input name="developer_ids" type="text" placeholder="1,2,3" />
+          </label>
+        </div>
+      </div>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
